@@ -1,0 +1,28 @@
+--- ruche.js.orig	2018-09-19 20:41:50.000000000 -0300
++++ ruche.js-patched	2025-11-24 15:08:40.162098574 -0300
+@@ -4081,7 +4081,7 @@
+ 	}
+ 	,quitte: function(evt) {
+ 		var request = new openfl_net_URLRequest();
+-		request.url = "https://www.jeuxmaths.fr/jeux-de-maths-en-ligne.html";
++		request.url = window.location.href; // origin "http://localhost:8000/";
+ 		request.method = "GET";
+ 		openfl_Lib.getURL(request,"_self");
+ 	}
+@@ -4089,14 +4089,14 @@
+ 		var mdp0 = this.score * 52 + 16 + this.score * this.score * 2;
+ 		var mdp = haxe_crypto_Md5.encode("" + mdp0);
+ 		var nom = haxe_crypto_Md5.encode("La ruchechampion");
+-		var url = "https://www.jeuxmaths.fr/ajoutescore.php?nom=" + nom + "&mdp=" + mdp + "&score=" + this.score + "&id=" + this.id + "";
++		var url = window.location.origin + "/ajoutescore.php?nom=" + nom + "&mdp=" + mdp + "&score=" + this.score + "&id=" + this.id;
+ 		var request = new openfl_net_URLRequest(url);
+ 		request.method = "GET";
+ 		openfl_Lib.getURL(request,"_self");
+ 	}
+ 	,rejoue: function(evt) {
+ 		var request = new openfl_net_URLRequest();
+-		request.url = "https://www.jeuxmaths.fr/jeu-de-math-ruche.html";
++		request.url = window.location.href;   // ou origin
+ 		openfl_Lib.getURL(request,"_self");
+ 	}
+ 	,joue: function(e) {
